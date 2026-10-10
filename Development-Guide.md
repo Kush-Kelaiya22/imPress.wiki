@@ -197,14 +197,16 @@ See [Protocols and Mesh → Changing a protocol](Protocols-and-Mesh#changing-a-p
 
 ### Releasing
 
-Releases are published by the release workflow; you prepare them with a pull request ([`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md)):
+**Patch releases need no action.** Every merge to `varun/v2.1` that passes CI is released as the next `2.1.<n>`: the workflow computes `<n>`, stamps it into the build, tags the merge commit and publishes the release and the image ([`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md)). Keep the *Unreleased* list in `CONTRIBUTING.md` up to date in each pull request as usual.
 
-1. Bump `VERSION` and every `firmware/*/version.txt` (a test requires them to match).
-2. Add `docs/releases/v<VERSION>.md`, the release page text. It is the release owner's sign-off, and a test requires it for the current `VERSION`.
-3. Move the *Unreleased* entries in `CONTRIBUTING.md` into a section for the new version, and update `docs/reference/changelog-*.md`.
-4. Create milestone `v<VERSION>` and add the test issues (label `testing`) that must pass before the release is Stable.
+**A new release line** (for example 2.2) is a pull request by the release owner:
+
+1. Set `VERSION` and every `firmware/*/version.txt` to `2.2.0` (a test requires them to match).
+2. Add `docs/releases/v2.2.md`, the line's release-page template (placeholders `{{version}}`, `{{tag}}`, `{{line}}`, `{{previous}}`, `{{changes}}`). It is the release owner's sign-off, and a test requires it for the line in `VERSION`.
+3. Move the *Unreleased* entries in `CONTRIBUTING.md` into a section for the line, and update `docs/reference/changelog-*.md`.
+4. Create milestone `v2.2` and add the test issues (label `testing`) that must pass before the line is Stable.
 5. Run everything: `python run_tests.py --with-ui --with-idf --with-frontend`.
-6. Merge. When CI passes on the merge commit, the workflow tags it, builds and publishes the release and the image. Then verify the release page and record it in the version history (CONTRIBUTING §14.2).
+6. Merge. The merge becomes `v2.2.0`. Verify the release page and record the line in the version history (CONTRIBUTING §14.2).
 7. Deploy the firmware to the rooms ([Firmware Management and OTA](Firmware-Management-and-OTA#releasing-a-new-version)).
 
 ## Design decisions worth knowing

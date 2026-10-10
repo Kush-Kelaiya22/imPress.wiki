@@ -112,8 +112,8 @@ The README shows one CI badge, for `varun/v2.1`. GitHub's badges are per workflo
 
 | Trigger | What it does |
 |---|---|
-| CI passed on a push to `varun/v2.1` | builds the backend image, runs `smoke_test.py` against it, pushes `edge` and `sha-<commit>`. If `VERSION` names a release that doesn't exist and `docs/releases/v<VERSION>.md` is present: tags that commit, builds the firmware, packages the bundle, firmware and documentation zips with checksums, publishes the release and pushes the image `<VERSION>` |
-| an issue changes, daily, or a manual run | sets each release **Beta** (open `testing` issues in milestone `v<VERSION>`) or **Stable**, updates the badge and the issue list on the release page, and moves the image tags `beta` and `latest` |
+| CI passed on a push to `varun/v2.1` | computes the release version (`MAJOR.MINOR` from `VERSION`, patch = pushes since `vMAJOR.MINOR.0`) and stamps it into the build; builds the backend image, runs `smoke_test.py` against it and pushes `edge`, `sha-<commit>` and `<version>`; tags the commit, builds the firmware, packages the bundle, firmware and documentation zips with checksums, and publishes the release with the merged pull requests listed. It needs the line's notes template, `docs/releases/vMAJOR.MINOR.md` |
+| an issue changes, daily, or a manual run | sets each release **Beta** (open `testing` issues in milestone `vMAJOR.MINOR`, or an exact `vMAJOR.MINOR.PATCH`) or **Stable**, redraws the status section (badges, alert, test table) and moves the image tags `beta` and `latest` |
 
 It never moves a tag or replaces a published release. `tests/test_release.py` checks its status rules (against a fake GitHub), its safety settings, the `Dockerfile` and the release notes.
 

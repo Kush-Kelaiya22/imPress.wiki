@@ -8,18 +8,27 @@ What changed in each release, and what to do when upgrading. The per-issue chang
 | 2.0 | `v2` | the October 2026 audit fixes (#1–#25), a full test suite, CI and documentation |
 | 1.x | `main` | the original system |
 
-**2.1.0 is published:** [imPress 2.1.0 on the Releases page](https://github.com/Kush-Kelaiya22/imPress/releases/tag/v2.1.0). The version is in the repository's `VERSION` file, and `GET /health` reports it.
+**The 2.1 line is published:** see the [Releases page](https://github.com/Kush-Kelaiya22/imPress/releases). 2.1.0 was the first release. Since then, **every push to `varun/v2.1` that passes CI is published automatically as the next patch release** (`v2.1.2`, `v2.1.3`, …).
+
+### Version numbers
+
+| Part | Source |
+|---|---|
+| `2.1` | the repository's `VERSION` file. A new line (2.2) is a release-owner decision, made in a pull request. |
+| patch | the number of pushes (first-parent commits) to `varun/v2.1` since `v2.1.0`. It is computed by the release workflow and stamped into the app, the container image and the firmware, so `GET /health` and every device report it. |
+
+Gaps are normal: a push that fails CI is not released, and the pushes made before this scheme started (2.1.1) were not released either.
 
 ### Release status: Beta and Stable
 
-Each release page starts with a status badge:
+Each release page starts with a status section: a status badge, a *tests closed N of M* badge, a warning or tip box, and a table of the release's test issues (issue, test area, owner, state). The workflow redraws the section within about a minute of any change to a test issue.
 
 | Status | Meaning |
 |---|---|
-| **Beta** | The software tests pass, but at least one test issue in the release milestone is still open. For 2.1.0 these are the hardware bench checks [#83](https://github.com/Kush-Kelaiya22/imPress/issues/83)–[#94](https://github.com/Kush-Kelaiya22/imPress/issues/94). The page lists them. GitHub shows the release as a pre-release. |
-| **Stable** | All test issues in the milestone are closed. The release becomes GitHub's *latest* release. |
+| **Beta** | The software tests pass, but at least one test issue in the line's milestone (`v2.1`) is still open. For 2.1 these are the hardware bench checks [#83](https://github.com/Kush-Kelaiya22/imPress/issues/83)–[#94](https://github.com/Kush-Kelaiya22/imPress/issues/94). The page lists them. GitHub shows the release as a pre-release. |
+| **Stable** | All test issues in the milestone are closed. The newest Stable release becomes GitHub's *latest* release. |
 
-The status changes automatically, in both directions: closing the last test issue makes the release Stable, and adding a new test issue to the milestone makes it Beta again. How it works: [`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md).
+The milestone `v2.1` gates every 2.1 release, so they change status together. The status changes automatically, in both directions: closing the last test issue makes the releases Stable, and adding a new test issue to the milestone makes them Beta again. This was tested end to end on 2026-10-10: all 12 test issues were closed (the releases became Stable and *Latest* within about 30 s) and then reopened (Beta again). How it works: [`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md).
 
 ---
 
@@ -27,7 +36,7 @@ The status changes automatically, in both directions: closing the last test issu
 
 ### Downloads
 
-All files are on the [release page](https://github.com/Kush-Kelaiya22/imPress/releases/tag/v2.1.0).
+All files are on each release's page, for example [v2.1.0](https://github.com/Kush-Kelaiya22/imPress/releases/tag/v2.1.0). Later 2.1 releases have the same files with their own version in the name.
 
 | File | Contents |
 |---|---|

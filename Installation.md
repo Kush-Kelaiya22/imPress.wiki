@@ -87,9 +87,9 @@ docker logs impress         # the admin password (first start only) and the devi
 
 | Tag | Meaning |
 |---|---|
-| `2.1.0` | that release; never moved |
+| `2.1.<n>` (for example `2.1.3`) | that release; never moved |
 | `latest` / `beta` | the newest Stable / the newest Beta release |
-| `edge` | the newest commit on `varun/v2.1` that passed CI (not a release) |
+| `edge` | the newest commit on `varun/v2.1` that passed CI (the same image as the newest release) |
 
 **Upgrade:** stop the container and start the new tag with the same volume. Migrations run at startup and back up the database first. **Back up** the `impress-data` volume, for example `docker run --rm -v impress-data:/data -v "$PWD":/b alpine tar czf /b/impress-data.tgz -C /data .`.
 

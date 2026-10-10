@@ -6,7 +6,7 @@ Students never touch Wi-Fi. Their modules form a radio **mesh** using ESP-NOW, w
 
 This wiki explains how it works, how to install and run it, and how to work on its code.
 
-> **Version.** This wiki describes **v2.1** (`VERSION` 2.1.0) on the `varun/v2.1` branch. What changed since v2.0 is in [Release Notes](Release-Notes). The source documentation lives in the repository's [`docs/`](https://github.com/Kush-Kelaiya22/imPress/tree/varun/v2.1/docs) folder. Every page here links to the reference it is based on.
+> **Version.** This wiki describes the **v2.1** line on the `varun/v2.1` branch. Every push that passes CI is released as the next 2.1 patch (see [Release Notes](Release-Notes)). What changed since v2.0 is in [Release Notes](Release-Notes). The source documentation lives in the repository's [`docs/`](https://github.com/Kush-Kelaiya22/imPress/tree/varun/v2.1/docs) folder. Every page here links to the reference it is based on.
 
 ---
 
