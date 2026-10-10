@@ -58,7 +58,7 @@ Each [release](https://github.com/Kush-Kelaiya22/imPress/releases) has a bundle,
 
 ```bash
 sha256sum -c SHA256SUMS.txt          # every line must say OK
-unzip impress-2.1.0.zip && cd impress-2.1.0
+unzip impress-varun-2.1.5.zip && cd impress-varun-2.1.5
 scripts/install.sh
 IMPRESS_HOST=0.0.0.0 scripts/start.sh
 ```
@@ -72,7 +72,7 @@ The backend is also published as a container image, built from the same hash-loc
 ```bash
 docker run -d --name impress --restart unless-stopped \
   -p 8000:8000 -v impress-data:/data \
-  ghcr.io/kush-kelaiya22/impress-backend:2.1.0
+  ghcr.io/kush-kelaiya22/impress-backend:varun-2.1
 docker logs impress         # the admin password (first start only) and the device API key
 ```
 
@@ -87,9 +87,10 @@ docker logs impress         # the admin password (first start only) and the devi
 
 | Tag | Meaning |
 |---|---|
-| `2.1.<n>` (for example `2.1.3`) | that release; never moved |
-| `latest` / `beta` | the newest Stable / the newest Beta release |
-| `edge` | the newest commit on `varun/v2.1` that passed CI (the same image as the newest release) |
+| `varun-2.1.5` (`<owner>-<version>`) | that release; never moved |
+| `varun-2.1` (`<owner>-<MAJOR.MINOR>`) | the newest release of that line |
+| `varun-latest` / `varun-beta` | the owner's newest Stable / newest Beta release |
+| `sha-<commit>` | one exact commit |
 
 **Upgrade:** stop the container and start the new tag with the same volume. Migrations run at startup and back up the database first. **Back up** the `impress-data` volume, for example `docker run --rm -v impress-data:/data -v "$PWD":/b alpine tar czf /b/impress-data.tgz -C /data .`.
 

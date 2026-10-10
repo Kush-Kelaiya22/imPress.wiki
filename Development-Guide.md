@@ -197,17 +197,16 @@ See [Protocols and Mesh → Changing a protocol](Protocols-and-Mesh#changing-a-p
 
 ### Releasing
 
-**Patch releases need no action.** Every merge to `varun/v2.1` that passes CI is released as the next `2.1.<n>`: the workflow computes `<n>`, stamps it into the build, tags the merge commit and publishes the release and the image ([`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md)). Keep the *Unreleased* list in `CONTRIBUTING.md` up to date in each pull request as usual.
+**Every pull request** adds an entry to [`CHANGELOG.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/CHANGELOG.md) under `## [Unreleased]`, in one of **Added**, **Changed**, **Removed**, **Fixed**, **Security** ([CONTRIBUTING §14.4](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/CONTRIBUTING.md#144-recording-changes)). CI fails the pull request without one, unless a maintainer adds the label `no-changelog`.
 
-**A new release line** (for example 2.2) is a pull request by the release owner:
+**Patch releases need no action.** Every merge to an integration line that passes CI is released as `<owner>/vX.Y.<n>`, with the CHANGELOG entries new since the previous release on its page ([`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md)).
 
-1. Set `VERSION` and every `firmware/*/version.txt` to `2.2.0` (a test requires them to match).
-2. Add `docs/releases/v2.2.md`, the line's release-page template (placeholders `{{version}}`, `{{tag}}`, `{{line}}`, `{{previous}}`, `{{changes}}`). It is the release owner's sign-off, and a test requires it for the line in `VERSION`.
-3. Move the *Unreleased* entries in `CONTRIBUTING.md` into a section for the line, and update `docs/reference/changelog-*.md`.
-4. Create milestone `v2.2` and add the test issues (label `testing`) that must pass before the line is Stable.
-5. Run everything: `python run_tests.py --with-ui --with-idf --with-frontend`.
-6. Merge. The merge becomes `v2.2.0`. Verify the release page and record the line in the version history (CONTRIBUTING §14.2).
-7. Deploy the firmware to the rooms ([Firmware Management and OTA](Firmware-Management-and-OTA#releasing-a-new-version)).
+**A new release line** (for example `varun/v2.2`):
+
+1. Create the branch `varun/v2.2`. Its first green push becomes `varun/v2.2.0` and creates the milestone `varun/v2.2`. The branch name decides the line, and the release rules come from the default branch.
+2. In a pull request, set `VERSION` and every `firmware/*/version.txt` to `2.2.0`. Add `docs/releases/v2.2.md` if the page should differ from the newest template, keeping the [page structure](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/CONTRIBUTING.md#153-release-page-structure). In `CHANGELOG.md`, rename `## [Unreleased]` to the old line's last release and start a new one.
+3. Put the issues that must pass before the line is Stable in the milestone `varun/v2.2` (label `testing`). Issues in `varun/v2.1` keep gating the new line, because it is built on 2.1.
+4. Deploy the firmware to the rooms ([Firmware Management and OTA](Firmware-Management-and-OTA#releasing-a-new-version)).
 
 ## Design decisions worth knowing
 

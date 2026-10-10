@@ -8,27 +8,46 @@ What changed in each release, and what to do when upgrading. The per-issue chang
 | 2.0 | `v2` | the October 2026 audit fixes (#1–#25), a full test suite, CI and documentation |
 | 1.x | `main` | the original system |
 
-**The 2.1 line is published:** see the [Releases page](https://github.com/Kush-Kelaiya22/imPress/releases). 2.1.0 was the first release. Since then, **every push to `varun/v2.1` that passes CI is published automatically as the next patch release** (`v2.1.2`, `v2.1.3`, …).
+**Releases are published automatically** on the [Releases page](https://github.com/Kush-Kelaiya22/imPress/releases). Every push to an integration line that passes CI becomes its next patch release, named after the line's owner: `varun/v2.1.0`, `varun/v2.1.2`, … `varun/v2.1.5`. What changed in each one is in [`CHANGELOG.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/CHANGELOG.md), grouped as Added, Changed, Removed, Fixed and Security.
 
-### Version numbers
+### Release names and versions
 
-| Part | Source |
-|---|---|
-| `2.1` | the repository's `VERSION` file. A new line (2.2) is a release-owner decision, made in a pull request. |
-| patch | the number of pushes (first-parent commits) to `varun/v2.1` since `v2.1.0`. It is computed by the release workflow and stamped into the app, the container image and the firmware, so `GET /health` and every device report it. |
+| Item | Format | Example |
+|---|---|---|
+| Integration line (branch) | `<owner>/vMAJOR.MINOR` | `varun/v2.1`, `aamna/v2.4` |
+| Release (tag and title) | `<owner>/vMAJOR.MINOR.PATCH`, plus ` (Beta)` while Beta | `varun/v2.1.5` |
+| Download files | `impress-<owner>-<version>.zip`, `-firmware.zip`, `-docs.zip` | `impress-varun-2.1.5.zip` |
+| Container image | `<owner>-<version>`, `<owner>-<MAJOR.MINOR>`, `<owner>-latest`, `<owner>-beta` | `varun-2.1.5`, `varun-2.1` |
 
-Gaps are normal: a push that fails CI is not released, and the pushes made before this scheme started (2.1.1) were not released either.
+- **The line** comes from the branch name. **The patch** is the number of pushes to the line since its first release (`<owner>/vMAJOR.MINOR.0`), so the same commit always gets the same number. Gaps are normal: `varun/v2.1.1` was never released.
+- **The software reports the plain version** (`/health`, firmware, OTA: `2.1.5`). The owner is part of the release name only.
+- **Every owner works the same way** (varun, kush, aamna, encrypted): a push to `aamna/v2.4` that passes CI publishes `aamna/v2.4.0`, creates the milestone `aamna/v2.4`, and pushes the images `aamna-2.4.0` and `aamna-2.4`.
 
 ### Release status: Beta and Stable
 
-Each release page starts with a status section: a status badge, a *tests closed N of M* badge, a warning or tip box, and a table of the release's test issues (issue, test area, owner, state). The workflow redraws the section within about a minute of any change to a test issue.
+Each release page is complete when GitHub Actions publishes it. At the top it has the status badges, a **Warning** (Beta) or **Note** (Stable) box, and a table of the release's test issues: **No.**, **Issue**, **Assigned to**, **Status**. Below that come the summary, what changed, downloads, install and set-up, first use, checks, setup problems, upgrade, and checksums. You can edit the page afterwards; only the status section is redrawn, within about a minute of any change to a test issue.
 
 | Status | Meaning |
 |---|---|
-| **Beta** | The software tests pass, but at least one test issue in the line's milestone (`v2.1`) is still open. For 2.1 these are the hardware bench checks [#83](https://github.com/Kush-Kelaiya22/imPress/issues/83)–[#94](https://github.com/Kush-Kelaiya22/imPress/issues/94). The page lists them. GitHub shows the release as a pre-release. |
-| **Stable** | All test issues in the milestone are closed. The newest Stable release becomes GitHub's *latest* release. |
+| **Beta** | At least one open test issue (label `testing`) gates the release. For 2.1 these are the hardware bench checks [#83](https://github.com/Kush-Kelaiya22/imPress/issues/83)–[#94](https://github.com/Kush-Kelaiya22/imPress/issues/94). GitHub shows a pre-release. |
+| **Stable** | No open test issue gates the release. The newest Stable release is GitHub's *latest*. |
 
-The milestone `v2.1` gates every 2.1 release, so they change status together. The status changes automatically, in both directions: closing the last test issue makes the releases Stable, and adding a new test issue to the milestone makes them Beta again. This was tested end to end on 2026-10-10: all 12 test issues were closed (the releases became Stable and *Latest* within about 30 s) and then reopened (Beta again). How it works: [`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md).
+**Which issues gate a release** (Issues > Milestones):
+
+| Milestone | Gates |
+|---|---|
+| `<owner>/vX.Y` | every release of that line, **and every release built on it**: later lines of the same owner and other owners' lines branched from it (the line's first release is a git ancestor, and was published before) |
+| `<owner>/vX.Y.Z` | that one release |
+
+So closing a 2.1 test issue updates the 2.1 releases and everything built on 2.1, in one run. A 2.2-only issue never affects 2.1. Issues inherited from another line show *from varun/v2.1* in the table.
+
+**Tested end to end on 2026-10-10** with a demo line `varun/v2.2` built on `varun/v2.1`:
+
+1. Closing the twelve 2.1 issues made all 2.1 releases Stable in about 35 s, and `varun/v2.2.0` stayed Beta because of its own 2.2 issue.
+2. Closing that 2.2 issue made everything Stable, with `varun/v2.2.0` as Latest.
+3. Reopening the 2.1 issues made every release Beta again.
+
+The demo line was removed afterwards. How it works: [`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md).
 
 ---
 
@@ -40,11 +59,11 @@ All files are on each release's page, for example [v2.1.0](https://github.com/Ku
 
 | File | Contents |
 |---|---|
-| `impress-2.1.0.zip` | the source at the release commit, the prebuilt firmware (`release/firmware/`) and the release notes |
-| `impress-2.1.0-firmware.zip` | gateway, hub and student images with their flash layout (`flash_args`) and checksums |
-| `impress-2.1.0-docs.zip` | the repository documentation and this wiki, for offline reading |
+| `impress-varun-2.1.0.zip` | the source at the release commit, the prebuilt firmware (`release/firmware/`) and the release notes |
+| `impress-varun-2.1.0-firmware.zip` | gateway, hub and student images with their flash layout (`flash_args`) and checksums |
+| `impress-varun-2.1.0-docs.zip` | the repository documentation and this wiki, for offline reading |
 | `SHA256SUMS.txt` | checksums: `sha256sum -c SHA256SUMS.txt` |
-| `ghcr.io/kush-kelaiya22/impress-backend:2.1.0` | the backend as a container image (linux/amd64): see [Installation → Container](Installation#container-docker) |
+| `ghcr.io/kush-kelaiya22/impress-backend:varun-2.1.0` | the backend as a container image (linux/amd64): see [Installation → Container](Installation#container-docker) |
 
 The release page also has the set-up, test and deploy steps.
 
