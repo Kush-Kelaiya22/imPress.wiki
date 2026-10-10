@@ -51,10 +51,11 @@ No GitHub release or tag has been published yet. The version is in the repositor
 | The class page's live devices panel never started | #40 |
 | A database error on commit was an unhandled 500 (now 503, nothing saved) | #43 |
 | A wrong device key now gets 401, so firmware can tell a reset key from a refusal | #66 |
+| Timed quizzes advance (per-question) and end (total) on a server timer; Next works in every timing mode; late answers are refused; modules count down | #73 |
+| A completed quiz or closed poll could be restarted with its old answers or votes, and a draft could be stopped | #76 |
 
 ### Known issues
 
-- **Timed quizzes don't advance yet** ([#73](https://github.com/Kush-Kelaiya22/imPress/issues/73)): use Manual timing for multi-question quizzes.
 - **Student modules have no OTA path:** they are updated over USB.
 - **The mesh is not encrypted:** a rogue module can claim a student's identity.
 - **Signed firmware and device TLS are off by default:** turn them on before production.
@@ -66,7 +67,7 @@ The full list: [`docs/reference/known-issues.md`](https://github.com/Kush-Kelaiy
 
 1. **Back up** the database.
 2. **Update the backend:** `git pull`, `scripts/install.sh`, restart.
-   - **Migrations (steps 1–7) run on the first start.** They back up the database, repair dangling references, de-duplicate answers, votes and enrollments (keeping the earliest), and add unique indexes and the new columns.
+   - **Migrations (steps 1–8) run on the first start.** They back up the database, repair dangling references, de-duplicate answers, votes and enrollments (keeping the earliest), and add unique indexes and the new columns.
    - **Duplicate sections stop startup:** if two classes share a course and section, startup stops and names them. Rename one and restart.
 3. **Flash every gateway and hub once over USB, together.** The SPI wire mode changed on both ends (#29), and the gateway's bootloader gained rollback (#34). After this, both update over the air. The old WP/HD wires (S3 GPIO14/9 ↔ C6 GPIO3/4) are no longer used.
 4. **Device keys:** nothing to do at first. Devices enrol by themselves on their next registration. When every device shows *own key*, set `IMPRESS_DEVICE_KEYS_REQUIRED=true`.

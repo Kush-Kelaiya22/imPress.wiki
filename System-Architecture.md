@@ -119,15 +119,15 @@ sequenceDiagram
     API-->>C6: WebSocket {"event":"quiz_question", "quiz_id", "question_order", "question_text", "options", "time_limit_s", …}
     API-->>T: the same frame (the dashboard shows it) + HTTP 200
     C6->>C6: ws_command_to_frame → MSG_QUIZ_QUESTION (options clamped to 4)
-    C6->>S3: queued in the SPI FIFO; delivered within one 50 ms poll
+    C6->>S3: queued in the SPI FIFO, delivered within one 50 ms poll
     S3->>S3: mesh_master_broadcast (TTL 5, sender 0)
     S3--)ST: ESP-NOW broadcast
-    ST--)ST: modules relay (TTL 4 … 1); each copy handled once
-    ST->>ST: display shows the question; state QUIZ_ACTIVE
+    ST--)ST: modules relay (TTL 4 … 1), each copy handled once
+    ST->>ST: display shows the question, state QUIZ_ACTIVE
 ```
 
-- **Next question:** `POST /next` repeats the flow with the next question number.
-- **End:** `POST /stop`, or `next` after the last question, sends `quiz_end`; modules go back to idle.
+- **Next question:** `POST /next`, or the server's quiz timer for a per-question quiz, repeats the flow with the next question number.
+- **End:** `POST /stop`, `next` after the last question, or a total time limit running out sends `quiz_end`; modules go back to idle.
 - **Polls:** the same path, with `poll_start` and `poll_end`.
 
 Text longer than a module can show (139 bytes of question, 14 bytes per option) is accepted with a warning and cut off on the device.
@@ -175,7 +175,7 @@ sequenceDiagram
     end
     S3->>S3: routing table: find or add (≤ 300)
     S3--)ST: root heartbeat (TTL 5), sent for every join, including retries
-    ST->>ST: heard the root → connected; learns its hop count → idle
+    ST->>ST: heard the root → connected, learns its hop count → idle
     S3->>C6: first join copy over SPI
     C6->>API: batch {"type":"student_join", "enrollment_number", "device_id", …}
     API->>API: inventory row (connected) · activity log student.connect
@@ -263,7 +263,7 @@ flowchart TB
 | `main.py` | Builds the app. At startup it refuses default secrets (unless `DEBUG`), checks the signing key, runs migrations, seeds the first admin, and starts the background loops. Serves `/health`, `/api/health` and the web app. |
 | `auth.py` | bcrypt passwords; opaque session tokens stored as SHA-256; role checks (`require_admin`, `require_teacher_or_admin`, …). |
 | `device_auth.py` | The shared provisioning key and per-device keys: who is calling, and whether they may act for a given MAC. |
-| `migrations.py` | Numbered, transactional schema changes with automatic backups (currently 7 steps). |
+| `migrations.py` | Numbered, transactional schema changes with automatic backups (currently 8 steps). |
 | `services/deployments.py` | The OTA deployment engine: per-device state machine, stages, retries, timeouts, a 5 s scheduler loop. |
 | `services/presence.py`, `health.py`, `student_modules.py` | Online/offline, health states, the module inventory. |
 | `services/firmware_*.py` | Image parsing, signature verification, the content-addressed store. |

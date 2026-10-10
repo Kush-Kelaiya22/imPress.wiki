@@ -51,8 +51,8 @@ The modules have four answer buttons.
 **My question text is cut off on the modules.**
 They show about 139 bytes of the question and 14 bytes per option. The web app warns you when you exceed that.
 
-**My timed quiz is stuck on the first question.**
-That's a known issue ([#73](https://github.com/Kush-Kelaiya22/imPress/issues/73)): timed quizzes don't advance yet. Use **Manual** timing for quizzes with several questions.
+**Do timed quizzes move on by themselves?**
+Yes ([#73](https://github.com/Kush-Kelaiya22/imPress/issues/73), fixed). With a per-question timer the next question goes out when the time is up. With a total limit the quiz ends on time. **Next →** and **⏹ Stop** still work in every mode. See [Teacher Guide → Running a quiz](Teacher-Guide#running-a-quiz).
 
 **Can a student answer twice?**
 No. Only one answer per student per question is stored, even if their press arrives several times through the mesh or the gateway re-sends a batch.

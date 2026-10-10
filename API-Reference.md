@@ -125,10 +125,11 @@ curl -s -X POST https://…/api/quizzes/ -H "$H" -H 'content-type: application/j
 |---|---|---|
 | `POST /api/quizzes/` | class access | 1+ questions, **2–4 options**, `correct_option < len(options)`; `warnings` for text a module truncates |
 | `GET /api/quizzes/class/{class_id}`, `GET /api/quizzes/{id}` | class access | |
-| `POST /api/quizzes/{id}/start` · `/next` · `/stop` | class access | broadcasts `quiz_question` / `quiz_end` |
+| `POST /api/quizzes/{id}/start` · `/next` · `/stop` | class access | broadcasts `quiz_question` / `quiz_end`. `start` works only on a draft: completed → 409. `stop` on a draft → 409; on a finished quiz it changes nothing (#76). `next` works in every timing mode |
+| *(timer)* | – | `per_question`: the server advances when `question_time_limit` runs out. `total`: it ends the quiz when `total_time_limit` runs out. Answers more than 2 s after a deadline get 409 (HTTP) or are skipped (batch) (#73) |
 | `GET /api/quizzes/{id}/results` | class access | per question: `total_answers`, `option_counts` |
 | `POST /api/polls/` | class access | `{class_session_id, title, options (2–4), poll_mode: live\|planned}` |
-| `POST /api/polls/{id}/start` · `/end` | class access | broadcasts `poll_start` / `poll_end` |
+| `POST /api/polls/{id}/start` · `/end` | class access | broadcasts `poll_start` / `poll_end`. `start` works only on a draft: closed → 409. `end` on a draft → 409 (#76) |
 | `GET /api/polls/{id}/results` | class access | `option_counts`, `total_votes` |
 
 ## CSV imports
@@ -235,7 +236,7 @@ On connect the server sends `{"event": "connected", "class_id": 7, "role": "teac
 
 | Event (`event` / `type`) | Payload | Audience |
 |---|---|---|
-| `quiz_question` | `quiz_id, title, question_order, total_questions, question_text, options, timing_mode, time_limit_s` | everyone |
+| `quiz_question` | `quiz_id, title, question_order, total_questions, question_text, options, timing_mode, time_limit_s` (seconds for this question: the per-question limit, or what is left of a total limit; 0 = none) | everyone |
 | `quiz_end` / `quiz_ended` | `quiz_id, title` | everyone |
 | `poll_start` / `poll_started` | `poll_id, title, options` | everyone |
 | `poll_end` / `poll_ended` | `poll_id, title, option_counts, total_votes` | everyone |
@@ -251,7 +252,7 @@ Events aren't replayed: after reconnecting, read the current state over REST. Th
 
 ```bash
 curl -s https://impress.example.edu/health
-# {"status":"healthy","version":"2.1.0","schema_version":7}
+# {"status":"healthy","version":"2.1.0","schema_version":8}
 ```
 
 `/api/health` is the same. Both are public.

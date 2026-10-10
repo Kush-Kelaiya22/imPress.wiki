@@ -57,7 +57,7 @@ From top to bottom:
 |---|---|
 | **Quiz Title** | anything |
 | **Quiz Mode** | **Planned**: start when ready (saved as a draft). **Impromptu**: start immediately when created |
-| **Timing Mode** | **Manual**: you advance questions yourself. **Per-Question Timer**: seconds per question. **Total Time Limit**: seconds for the whole quiz |
+| **Timing Mode** | **Manual**: you advance questions yourself. **Per-Question Timer**: each question gets this many seconds, then the next one goes out by itself. **Total Time Limit**: the whole quiz ends after this many seconds, whatever question it is on |
 | **Questions** | at least one. Each has a text and **2–4 options, one per line; prefix the correct one with `*`** |
 
 Example of one question's options:
@@ -82,7 +82,12 @@ Example of one question's options:
 4. After the last question, **Next →** ends the quiz. Or click **⏹ Stop** at any time.
 5. Click **Results**.
 
-> ⚠️ **Timed quizzes ([#73](https://github.com/Kush-Kelaiya22/imPress/issues/73)).** With **Per-Question Timer** or **Total Time Limit**, the page currently shows no **Next →** button, and nothing advances the quiz when the time runs out: the backend has no timer, and the modules don't count down. A timed quiz with several questions therefore stays on question 1 until you click **⏹ Stop**. **Use Manual timing for quizzes with more than one question** until #73 is fixed.
+**Timed quizzes** ([#73](https://github.com/Kush-Kelaiya22/imPress/issues/73)):
+- **Per-Question Timer:** when a question's time is up, the server sends the next one by itself, and ends the quiz after the last. The class page's badge shows the limit (e.g. *per question · 30s/question*).
+- **Total Time Limit:** the server ends the quiz when the time is up. The quiz's buttons switch to **Results** on their own.
+- **You stay in control:** **Next →** and **⏹ Stop** work in every timing mode. **Next →** starts the next question's full time.
+- **Modules with a display** count down the seconds left and show *Time's up*. Presses after that are ignored. The server refuses late answers too (it allows about 2 s for the press to cross the mesh).
+- The timer runs on the server, so a quiz keeps time even if you close the page. After a server restart it carries on.
 
 ### What the states mean
 
@@ -91,12 +96,12 @@ stateDiagram-v2
     [*] --> draft: created (Planned)
     [*] --> active: created (Impromptu)
     draft --> active: ▶ Start
-    active --> active: Next → (more questions)
-    active --> completed: Next → after the last question
-    active --> completed: ⏹ Stop
+    active --> active: Next →, or a question's time is up (more questions)
+    active --> completed: Next → or time up after the last question
+    active --> completed: ⏹ Stop, or the total time is up
 ```
 
-The web app offers **▶ Start** only for drafts. The API can start a completed quiz again (`POST /api/quizzes/{id}/start`), but answers already stored stay: a student who answered a question can't answer it again. For a fresh run, create a new quiz.
+A completed quiz can't be started again: its answers are kept, so create a new quiz for a fresh run. A draft can't be stopped, because it never ran ([#76](https://github.com/Kush-Kelaiya22/imPress/issues/76)). The same rules apply to polls.
 
 ## Polls
 
@@ -121,7 +126,7 @@ Run it with **▶ Start** and close it with **⏹ End**. Ending shows the final 
 **Only real answers count:**
 - **Each student counts once per question.** A module whose press reaches the hub over several relay paths, or a gateway that re-sends a batch after a network error, still counts once.
 - **Answers are checked:** an answer counts only if it comes from a **registered student** (a known enrollment number), for an **active** quiz and one of its questions, with a valid option. A press for an earlier question still counts while the quiz is running, if the student hadn't answered it yet.
-- **Late answers don't count:** an answer that arrives after the quiz ended is ignored.
+- **Late answers don't count:** an answer that arrives after the quiz ended, or after a timed question's time is up, is ignored.
 
 ## Results
 
@@ -156,7 +161,7 @@ A student can press only once per question: the module moves to *answered*. Stud
 ## Good practice
 
 - **Activate** the class at the start and **deactivate** it at the end.
-- Use **Manual** timing (see #73 above).
+- Use **Manual** timing when you want to discuss each question before moving on, and a timer when the pace matters.
 - Keep options short (under 14 characters) so they fit on the modules.
 - **Check the gateway is online before class.** If it isn't, nothing reaches the room, although the web app still works.
 - **Test new question sets** with a short poll or a one-question quiz first.

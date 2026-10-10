@@ -25,7 +25,7 @@ What the database holds, how its structure is upgraded, and how to back it up an
 | Writers | one process, the backend. Run **one** uvicorn worker |
 | Times | every `DateTime` is **naive IST** |
 | Foreign keys | **enforced**: `PRAGMA foreign_keys=ON` on every connection |
-| Schema version | the `schema_migrations` table; reported by `GET /health` as `schema_version` (7 in v2.1) |
+| Schema version | the `schema_migrations` table; reported by `GET /health` as `schema_version` (8 in v2.1) |
 
 ## Tables
 
@@ -121,6 +121,7 @@ flowchart TD
 | 5 | `add_diagnostics_columns` | v2.1 (#39) | uptime, reset reason, boot count, lowest free heap, hub link, hub uptime, report time on `esp_devices` | additive, nullable |
 | 6 | `add_device_keys` | v2.1 (#66) | `api_key_hash`, `key_issued_at`, `key_confirmed_at` on `esp_devices`, and an index | additive; every device starts on the shared key |
 | 7 | `add_firmware_signer` | v2.1 (#66) | `signer` on `firmware_artifacts` | additive. Earlier images are unsigned: the previous parser refused anything after an image |
+| 8 | `add_quiz_question_started_at` | v2.1 (#73) | `question_started_at` on `quizzes`: when the current question went live (quiz timer) | additive, nullable. A quiz mid-run during the upgrade starts counting on the timer's first tick |
 
 Unique indexes (step 3 and the models):
 

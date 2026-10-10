@@ -93,7 +93,7 @@ The server **refuses to start** in production mode (`IMPRESS_DEBUG=false`) while
 
 ```bash
 curl http://127.0.0.1:8000/health
-# {"status":"healthy","version":"2.1.0","schema_version":7}
+# {"status":"healthy","version":"2.1.0","schema_version":8}
 
 scripts/smoke_test.py --base http://127.0.0.1:8000 --password <admin password>
 ```

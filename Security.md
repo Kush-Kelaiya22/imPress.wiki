@@ -104,7 +104,7 @@ sequenceDiagram
     participant D as Device
     participant B as Backend
     D->>B: POST /register (X-API-Key: shared key)
-    B->>B: issue a key; store only its SHA-256
+    B->>B: issue a key, store only its SHA-256
     B-->>D: {"device_id": 12, …, "device_key": "kq3V…"}
     D->>D: store it in NVS dev_key
     D->>B: POST /heartbeat (X-API-Key: its own key)
