@@ -55,7 +55,7 @@ The demo line was removed afterwards. How it works: [`docs/guides/releases.md`](
 
 ### Downloads
 
-All files are on each release's page, for example [v2.1.0](https://github.com/Kush-Kelaiya22/imPress/releases/tag/v2.1.0). Later 2.1 releases have the same files with their own version in the name.
+All files are on each release's page, for example [varun/v2.1.0](https://github.com/Kush-Kelaiya22/imPress/releases/tag/varun/v2.1.0). Later 2.1 releases have the same files with their own version in the name.
 
 | File | Contents |
 |---|---|
