@@ -106,6 +106,17 @@ Fault injection found a real bug: a database error on commit used to be an unhan
 
 The README shows one CI badge, for `varun/v2.1`. GitHub's badges are per workflow, not per job.
 
+### Release workflow
+
+`.github/workflows/release.yml` publishes releases and the backend image ([`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md)):
+
+| Trigger | What it does |
+|---|---|
+| CI passed on a push to `varun/v2.1` | builds the backend image, runs `smoke_test.py` against it, pushes `edge` and `sha-<commit>`. If `VERSION` names a release that doesn't exist and `docs/releases/v<VERSION>.md` is present: tags that commit, builds the firmware, packages the bundle, firmware and documentation zips with checksums, publishes the release and pushes the image `<VERSION>` |
+| an issue changes, daily, or a manual run | sets each release **Beta** (open `testing` issues in milestone `v<VERSION>`) or **Stable**, updates the badge and the issue list on the release page, and moves the image tags `beta` and `latest` |
+
+It never moves a tag or replaces a published release. `tests/test_release.py` checks its status rules (against a fake GitHub), its safety settings, the `Dockerfile` and the release notes.
+
 ## Rules for new tests
 
 1. **Test behaviour through the API.** Touch the database only to create states the API can't produce (time passing, a crash) or to check stored rows.
@@ -131,29 +142,29 @@ def test_my_rule(client, db):
 
 ## Hardware validation
 
-**As of v2.1, none of these checks has been run on real boards.** Each check below has a procedure and pass criteria in [`docs/testing/HARDWARE_VALIDATION.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/testing/HARDWARE_VALIDATION.md). Record a result there as `passed | failed — <boards>, firmware <version + commit>, backend <version>, <date>, <who>; <notes>`.
+**As of v2.1, none of these checks has been run on real boards.** Each check has a test issue with numbered cases, expected results, edge cases and pass criteria; the tracker is [#94](https://github.com/Kush-Kelaiya22/imPress/issues/94). The issues are in milestone `v2.1.0` with the `testing` label, so the 2.1.0 release stays **Beta** until they are closed. Each check below has a procedure and pass criteria in [`docs/testing/HARDWARE_VALIDATION.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/testing/HARDWARE_VALIDATION.md). Record a result there as `passed | failed — <boards>, firmware <version + commit>, backend <version>, <date>, <who>; <notes>`.
 
-| # | Check | Status |
-|---|---|---|
-| H1 | SPI link between hub and gateway (30 min, no CRC errors, hub link up) | not run |
-| H2 | Student join and leave (connected, then seen within ~90 s) | not run |
-| H3 | Multi-hop relay (a module out of the hub's range) | not run |
-| H4 | Quiz answers end to end with 3 modules | not run |
-| H5 | Burst: 30 / 100 / 300 modules pressing within 1 s | not run |
-| H6 | First serial flash with rollback (gateway) | not run |
-| H7 | Gateway OTA update | not run |
-| H8 | Hub OTA update | not run |
-| H9 | Gateway rollback (an image with a wrong SSID) | not run |
-| H10 | Power loss mid-download | not run |
-| H11 | Staged rollout to 3 gateways | not run |
-| H12 | Reset reasons (power-on, panic, watchdog) | not run |
-| H13 | Boot counter across power cycles | not run |
-| H14 | Hub link loss (unplug SPI) | not run |
-| H15 | Hub without PSRAM | not run |
-| H16 | Reduced-flash hub profile on an 8 MB quad-flash S3 | not run |
-| H17 | Mesh range | not run |
-| H18 | Power draw | not run |
-| H19 | Endurance: a school day with 30 modules | not run |
+| # | Check | Test issue | Status |
+|---|---|---|---|
+| H1 | SPI link between hub and gateway (30 min, no CRC errors, hub link up) | [#84](https://github.com/Kush-Kelaiya22/imPress/issues/84) | not run |
+| H2 | Student join and leave (connected, then seen within ~90 s) | [#85](https://github.com/Kush-Kelaiya22/imPress/issues/85) | not run |
+| H3 | Multi-hop relay (a module out of the hub's range) | [#85](https://github.com/Kush-Kelaiya22/imPress/issues/85) | not run |
+| H4 | Quiz answers end to end with 3 modules | [#86](https://github.com/Kush-Kelaiya22/imPress/issues/86) | not run |
+| H5 | Burst: 30 / 100 / 300 modules pressing within 1 s | [#87](https://github.com/Kush-Kelaiya22/imPress/issues/87) | not run |
+| H6 | First serial flash with rollback (gateway) | [#84](https://github.com/Kush-Kelaiya22/imPress/issues/84) | not run |
+| H7 | Gateway OTA update | [#88](https://github.com/Kush-Kelaiya22/imPress/issues/88) | not run |
+| H8 | Hub OTA update | [#89](https://github.com/Kush-Kelaiya22/imPress/issues/89) | not run |
+| H9 | Gateway rollback (an image with a wrong SSID) | [#88](https://github.com/Kush-Kelaiya22/imPress/issues/88) | not run |
+| H10 | Power loss mid-download | [#88](https://github.com/Kush-Kelaiya22/imPress/issues/88) | not run |
+| H11 | Staged rollout to 3 gateways | [#89](https://github.com/Kush-Kelaiya22/imPress/issues/89) | not run |
+| H12 | Reset reasons (power-on, panic, watchdog) | [#90](https://github.com/Kush-Kelaiya22/imPress/issues/90) | not run |
+| H13 | Boot counter across power cycles | [#90](https://github.com/Kush-Kelaiya22/imPress/issues/90) | not run |
+| H14 | Hub link loss (unplug SPI) | [#90](https://github.com/Kush-Kelaiya22/imPress/issues/90) | not run |
+| H15 | Hub without PSRAM | [#91](https://github.com/Kush-Kelaiya22/imPress/issues/91) | not run |
+| H16 | Reduced-flash hub profile on an 8 MB quad-flash S3 | [#91](https://github.com/Kush-Kelaiya22/imPress/issues/91) | not run |
+| H17 | Mesh range | [#93](https://github.com/Kush-Kelaiya22/imPress/issues/93) | not run |
+| H18 | Power draw | [#93](https://github.com/Kush-Kelaiya22/imPress/issues/93) | not run |
+| H19 | Endurance: a school day with 30 modules | [#87](https://github.com/Kush-Kelaiya22/imPress/issues/87) | not run |
 
 The v2.1 security work adds checks to run on hardware too:
 - **Device keys:** enrolment, and reset with re-enrolment.

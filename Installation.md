@@ -6,6 +6,8 @@ How to install the imPress backend, from a five-minute trial on a laptop to a pr
 
 - [Requirements](#requirements)
 - [Quick trial on a laptop](#quick-trial-on-a-laptop)
+- [From a release download](#from-a-release-download)
+- [Container (Docker)](#container-docker)
 - [What install.sh does](#what-installsh-does)
 - [First start](#first-start)
 - [Checking an installation](#checking-an-installation)
@@ -49,6 +51,49 @@ IMPRESS_HOST=0.0.0.0 IMPRESS_PORT=8000 scripts/start.sh
 ```
 
 Gateways then use your machine's LAN IP as `BACKEND_HOST`, never `localhost`.
+
+## From a release download
+
+Each [release](https://github.com/Kush-Kelaiya22/imPress/releases) has a bundle, `impress-<version>.zip`, with the source at the release commit, the prebuilt firmware and the release notes. Use it instead of `git clone` when you want an exact, verified version:
+
+```bash
+sha256sum -c SHA256SUMS.txt          # every line must say OK
+unzip impress-2.1.0.zip && cd impress-2.1.0
+scripts/install.sh
+IMPRESS_HOST=0.0.0.0 scripts/start.sh
+```
+
+The rest of this page applies unchanged. Check the release's status badge first: a **Beta** release has open hardware test issues.
+
+## Container (Docker)
+
+The backend is also published as a container image, built from the same hash-locked dependencies that CI tests:
+
+```bash
+docker run -d --name impress --restart unless-stopped \
+  -p 8000:8000 -v impress-data:/data \
+  ghcr.io/kush-kelaiya22/impress-backend:2.1.0
+docker logs impress         # the admin password (first start only) and the device API key
+```
+
+| Property | Value |
+|---|---|
+| Platform | linux/amd64 |
+| User | `impress` (UID 10001), not root |
+| Data | the `/data` volume: `impress.db`, `firmware_bins/`, and `.env` with the secrets generated on the first start (mode 600) |
+| Health check | `GET /health` every 30 s: `docker inspect -f '{{.State.Health.Status}}' impress` |
+| Settings | the usual `IMPRESS_*` variables (`-e ...`); they override `/data/.env` |
+| TLS | mount the certificate and key, and set `IMPRESS_SSL_CERTFILE` and `IMPRESS_SSL_KEYFILE` |
+
+| Tag | Meaning |
+|---|---|
+| `2.1.0` | that release; never moved |
+| `latest` / `beta` | the newest Stable / the newest Beta release |
+| `edge` | the newest commit on `varun/v2.1` that passed CI (not a release) |
+
+**Upgrade:** stop the container and start the new tag with the same volume. Migrations run at startup and back up the database first. **Back up** the `impress-data` volume, for example `docker run --rm -v impress-data:/data -v "$PWD":/b alpine tar czf /b/impress-data.tgz -C /data .`.
+
+If `docker pull` asks for credentials, the package is still private; the repository owner can make it public in the package settings.
 
 ## What `install.sh` does
 

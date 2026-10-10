@@ -114,6 +114,19 @@ Quit the monitor with `Ctrl+]`.
 idf.py -p <port> erase-flash flash
 ```
 
+## Flashing prebuilt release images
+
+Each release has `impress-<version>-firmware.zip`: one folder per board with the images and their flash layout. Flash a board with `esptool` only (no ESP-IDF):
+
+```bash
+pip install "esptool>=5"
+cd class_c6                                   # or class_s3 (--chip esp32s3), student (--chip esp32)
+python -m esptool --chip esp32c6 -p <port> erase-flash
+python -m esptool --chip esp32c6 -p <port> -b 460800 write-flash @flash_args
+```
+
+The prebuilt images contain the **default** Wi-Fi, server and key settings. They are right for over-the-air uploads, and for boards that already have their settings in NVS. A new gateway or hub also needs a settings partition at `0x9000`. The exact settings files (the key names differ between the gateway and the hub) are in [releases → flash prebuilt images](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md#flash-prebuilt-images). Student modules need no settings: enter the enrollment number on the module.
+
 ## Setting up a room, step by step
 
 1. **Server ready:** installed and reachable ([Installation](Installation)). Create the class, with the room's `classroom_code` (e.g. `RM-201`) set, and **activate** it ([Administrator Guide](Administrator-Guide#classrooms)).

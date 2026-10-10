@@ -8,11 +8,36 @@ What changed in each release, and what to do when upgrading. The per-issue chang
 | 2.0 | `v2` | the October 2026 audit fixes (#1–#25), a full test suite, CI and documentation |
 | 1.x | `main` | the original system |
 
-No GitHub release or tag has been published yet. The version is in the repository's `VERSION` file, and `GET /health` reports it.
+**2.1.0 is published:** [imPress 2.1.0 on the Releases page](https://github.com/Kush-Kelaiya22/imPress/releases/tag/v2.1.0). The version is in the repository's `VERSION` file, and `GET /health` reports it.
+
+### Release status: Beta and Stable
+
+Each release page starts with a status badge:
+
+| Status | Meaning |
+|---|---|
+| **Beta** | The software tests pass, but at least one test issue in the release milestone is still open. For 2.1.0 these are the hardware bench checks [#83](https://github.com/Kush-Kelaiya22/imPress/issues/83)–[#94](https://github.com/Kush-Kelaiya22/imPress/issues/94). The page lists them. GitHub shows the release as a pre-release. |
+| **Stable** | All test issues in the milestone are closed. The release becomes GitHub's *latest* release. |
+
+The status changes automatically, in both directions: closing the last test issue makes the release Stable, and adding a new test issue to the milestone makes it Beta again. How it works: [`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md).
 
 ---
 
 ## 2.1.0
+
+### Downloads
+
+All files are on the [release page](https://github.com/Kush-Kelaiya22/imPress/releases/tag/v2.1.0).
+
+| File | Contents |
+|---|---|
+| `impress-2.1.0.zip` | the source at the release commit, the prebuilt firmware (`release/firmware/`) and the release notes |
+| `impress-2.1.0-firmware.zip` | gateway, hub and student images with their flash layout (`flash_args`) and checksums |
+| `impress-2.1.0-docs.zip` | the repository documentation and this wiki, for offline reading |
+| `SHA256SUMS.txt` | checksums: `sha256sum -c SHA256SUMS.txt` |
+| `ghcr.io/kush-kelaiya22/impress-backend:2.1.0` | the backend as a container image (linux/amd64): see [Installation → Container](Installation#container-docker) |
+
+The release page also has the set-up, test and deploy steps.
 
 ### New
 
@@ -28,6 +53,8 @@ No GitHub release or tag has been published yet. The version is in the repositor
 | Devices | **Health states** and **diagnostics** (uptime, reset reason, boot count, lowest free memory, hub link) | #39 |
 | Devices | **Student module inventory**: every module a gateway has seen, filterable | #40 |
 | Hardware | **PSRAM optional** on the hub; documented hardware requirements; a reduced-flash hub profile | #30 |
+| Quizzes | **Timed quizzes** advance and end on a server timer; late answers are refused; modules show a countdown | #73 |
+| Releases | **Automated releases** with a Beta/Stable status that follows the test issues; a **backend container image** on GHCR | #96 |
 | Packaging | `install.sh`, `start.sh`, `smoke_test.py`; `VERSION` reported by `/health`; a clean-install CI job | #42 |
 | Tests | a simulated gateway, end-to-end quiz and OTA flows, fault injection, a test strategy, a hardware checklist | #43 |
 | Security | **Per-device keys** with enrolment, reset and revocation | #66 (#69) |

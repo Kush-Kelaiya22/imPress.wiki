@@ -197,10 +197,15 @@ See [Protocols and Mesh → Changing a protocol](Protocols-and-Mesh#changing-a-p
 
 ### Releasing
 
+Releases are published by the release workflow; you prepare them with a pull request ([`docs/guides/releases.md`](https://github.com/Kush-Kelaiya22/imPress/blob/varun/v2.1/docs/guides/releases.md)):
+
 1. Bump `VERSION` and every `firmware/*/version.txt` (a test requires them to match).
-2. Update `docs/reference/changelog-*.md`.
-3. Run everything: `python run_tests.py --with-ui --with-idf --with-frontend`.
-4. Merge, then build, upload and deploy the firmware ([Firmware Management and OTA](Firmware-Management-and-OTA#releasing-a-new-version)).
+2. Add `docs/releases/v<VERSION>.md`, the release page text. It is the release owner's sign-off, and a test requires it for the current `VERSION`.
+3. Move the *Unreleased* entries in `CONTRIBUTING.md` into a section for the new version, and update `docs/reference/changelog-*.md`.
+4. Create milestone `v<VERSION>` and add the test issues (label `testing`) that must pass before the release is Stable.
+5. Run everything: `python run_tests.py --with-ui --with-idf --with-frontend`.
+6. Merge. When CI passes on the merge commit, the workflow tags it, builds and publishes the release and the image. Then verify the release page and record it in the version history (CONTRIBUTING §14.2).
+7. Deploy the firmware to the rooms ([Firmware Management and OTA](Firmware-Management-and-OTA#releasing-a-new-version)).
 
 ## Design decisions worth knowing
 

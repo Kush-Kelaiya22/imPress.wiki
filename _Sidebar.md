@@ -32,3 +32,4 @@
 **More**
 - [FAQ](FAQ)
 - [Release Notes](Release-Notes)
+- [Releases (downloads)](https://github.com/Kush-Kelaiya22/imPress/releases)

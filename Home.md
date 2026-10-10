@@ -16,6 +16,7 @@ This wiki explains how it works, how to install and run it, and how to work on i
 |---|---|
 | understand what imPress is and how the pieces fit | [Concepts and Glossary](Concepts-and-Glossary), then [System Architecture](System-Architecture) |
 | install the server | [Installation](Installation) |
+| download a release (bundle, firmware, docs, container) | the [Releases page](https://github.com/Kush-Kelaiya22/imPress/releases) and the [Release Notes](Release-Notes) |
 | set up a classroom (boards, wiring, flashing) | [Hardware Guide](Hardware-Guide), [Firmware: Build and Flash](Firmware-Build-and-Flash) |
 | run the system as an administrator | [Administrator Guide](Administrator-Guide) |
 | teach with it | [Teacher Guide](Teacher-Guide) |
@@ -90,8 +91,8 @@ The first account, `admin`, is a super admin created on first start. See [Instal
 
 ## Status and honesty notes
 
-- **Automated verification:** every feature in v2.1 is verified by automated tests: 666 tests (all passing) across backend, firmware host code, firmware structure, repository checks and browser tests. CI also builds the firmware and does a clean install. See [Testing and CI](Testing-and-CI).
-- **Hardware verification:** **no v2.1 feature has been verified on real boards yet.** The bench checklist and its status are in [Testing and CI](Testing-and-CI#hardware-validation).
+- **Automated verification:** every feature in v2.1 is verified by automated tests: more than 700 tests (all passing) across backend, firmware host code, firmware structure, repository checks and browser tests. CI also builds the firmware and does a clean install. See [Testing and CI](Testing-and-CI).
+- **Hardware verification:** **no v2.1 feature has been verified on real boards yet.** The bench checklist and its status are in [Testing and CI](Testing-and-CI#hardware-validation), and the test plan is tracked in [#94](https://github.com/Kush-Kelaiya22/imPress/issues/94). Until those issues are closed, the 2.1.0 release is marked **Beta**.
 - **Opt-in security:** signed firmware and device TLS are **off by default**, because each needs the site's own key or certificate. Turn them on before production: [Security](Security).
 
 ---
